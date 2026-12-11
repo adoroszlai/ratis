@@ -68,9 +68,9 @@ jobs:
   CI:
     needs:
       - cache
-    # even if cache is skipped or fails
+    # even if cache is skipped
     if: |
-      !cancelled() &&
+      !failure() &&
       (
         github.event_name == 'pull_request'
         || github.repository_owner == 'apache'
